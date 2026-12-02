@@ -1,5 +1,5 @@
 
-const CACHE = "khusboo-1796238493691";
+const CACHE = "khusboo-1796238677576";
 const START = "/";
 
 self.addEventListener('install', (event) => {
