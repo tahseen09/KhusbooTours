@@ -33,6 +33,9 @@ const navTrips = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0B0D12" />
+    <link rel="manifest" href={withBase('manifest.webmanifest')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <meta name="apple-mobile-web-app-title" content="Khusboo" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -49,6 +52,7 @@ const navTrips = [
         <nav aria-label="Trips">
           {navTrips.map((t) => <a href={withBase(t.href)}>{t.label}</a>)}
           <a href={withBase('#reserve')}>Reserve a bus</a>
+          <button class="nav-install" type="button" data-install hidden>Install app</button>
         </nav>
         <a class="mast-search" href={withBase('#search')} aria-label="Search destinations" data-search-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
         {PAY_URL && <a class="mast-pay" href={PAY_URL} target="_blank" rel="noopener">Pay now</a>}
@@ -70,13 +74,55 @@ const navTrips = [
           <a href={withBase('#reserve')}>Reserve a bus</a>
           {PAY_URL && <a href={PAY_URL} target="_blank" rel="noopener">Pay now</a>}
         </nav>
+        <button class="app-install" type="button" data-install hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Install the Khusboo app
+        </button>
         <span class="mono" style="font-size:11px">GSTIN 21AFZPA6890C1ZE</span>
       </div>
     </footer>
 
     <a class="fab" id="fab" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>
 
+    <dialog class="install-tip" id="install-tip" aria-labelledby="install-tip-h">
+      <h2 id="install-tip-h">Add Khusboo to your home screen</h2>
+      <ol>
+        <li>Tap <b>Share</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="the Share icon"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> in your browser.</li>
+        <li>Tap <b>Add to Home Screen</b>.</li>
+      </ol>
+      <form method="dialog"><button>Got it</button></form>
+    </dialog>
+
     <script>
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sw.js`));
+      }
+
+      // Android and desktop Chrome hand the site an install prompt. iPhones have none, so the button shows how to add the site by hand.
+      type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+      const installButtons = document.querySelectorAll<HTMLButtonElement>('[data-install]');
+      const installTip = document.getElementById('install-tip') as HTMLDialogElement;
+      const isApp = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      let installPrompt: InstallPrompt | null = null;
+      const showInstall = (show: boolean) => installButtons.forEach((button) => { button.hidden = !show; });
+      showInstall(!isApp && isIos);
+      addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        installPrompt = event as InstallPrompt;
+        showInstall(true);
+      });
+      addEventListener('appinstalled', () => { installPrompt = null; showInstall(false); });
+      installButtons.forEach((button) => button.addEventListener('click', async () => {
+        if (!installPrompt) return installTip.showModal();
+        const prompt = installPrompt;
+        installPrompt = null;
+        await prompt.prompt();
+        // Chrome gives a prompt only once, so the button hides until Chrome offers a new one.
+        await prompt.userChoice;
+        showInstall(false);
+      }));
+
       // On the home page the search icon jumps to the search box and focuses it.
       const searchInput = document.getElementById('search-input');
       document.querySelector('[data-search-link]')?.addEventListener('click', (event) => {
