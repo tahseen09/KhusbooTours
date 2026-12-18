@@ -16,7 +16,7 @@ npm run build    # static site in dist/
 
 Each trip is one Markdown file in `src/content/trips/`. Copy an existing file, change the details, and add photos to `src/assets/photos/`. The home page, search and trip page update by themselves.
 
-A place without an article (for example Netarhat or Nepal) goes in `EXTRA_DESTINATIONS` in `src/lib/site.ts`, with a photo from `src/assets/photos/`. The home page and search list it under "Plan with us".
+A place without an article (for example Netarhat) goes in `EXTRA_DESTINATIONS` in `src/lib/site.ts`, with a photo from `src/assets/photos/`. The home page and search list it under "Plan with us".
 
 The site shows no durations or prices, because they change from trip to trip.
 

@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 code: S5
 name: Gangtok
 city: Bagdogra

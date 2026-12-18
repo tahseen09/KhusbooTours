@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 code: M6
 name: Manali
 city: Kullu

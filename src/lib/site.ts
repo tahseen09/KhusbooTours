@@ -16,11 +16,6 @@ export const EXTRA_DESTINATIONS = [
     photo: 'netarhat-sunset', photoAlt: 'The sun setting over layers of hazy hills',
     title: 'Hills close to home.', dek: 'Sunset at Magnolia Point, pine forests and cool air, a short ride from Rourkela.',
   },
-  {
-    name: 'Nepal', region: 'International', aliases: ['Kathmandu', 'Pokhara'],
-    photo: 'nepal-pokhara-boats', photoAlt: 'Rowing boats on Phewa Lake in Pokhara, with green hills behind',
-    title: 'Mountains next door.', dek: 'Boats on Phewa Lake, the temples of Kathmandu, and no visa needed for Indians.',
-  },
 ];
 
 export function tourMessage(name: string) {
