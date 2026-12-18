@@ -11,7 +11,7 @@ color: "#DC143C"
 onColor: "#FFFFFF"
 background: "#24080E"
 foreground: "#FFFFFF"
-stops: [Kathmandu, Pokhara, Sarangkot, Phewa Lake]
+stops: [Bandipur, Pokhara, Manakamana, Nagarkot, Kathmandu]
 busSeconds: 10
 kicker: The Nepal issue
 title: Mountains next door.
@@ -20,32 +20,35 @@ hero: ../../assets/photos/nepal-pokhara-boats.jpg
 heroAlt: Rowing boats on Phewa Lake in Pokhara, with green hills behind
 place: Phewa Lake, Pokhara
 includes:
-  - Train or flight booking help
-  - Hotel stay
-  - Local sightseeing
-  - Breakfast and dinner
-  - Help with border papers
+  - New seat-cum-sleeper coach from Rourkela, with a washroom
+  - Hotel stays in Pokhara and Kathmandu
+  - 4 breakfasts and 4 dinners
+  - All the sightseeing in the plan
+  - Group trip with music and games on the bus
   - 24x7 trip support
 days:
-  - place: Kathmandu
-    title: Into the valley
-    text: Arrive in Kathmandu and check in. Evening walk through Thamel for momos and shopping.
-  - place: Kathmandu
-    title: Temples and stupas
-    text: Pashupatinath Temple, Boudhanath Stupa, Swayambhunath, and Kathmandu Durbar Square.
+  - place: Home
+    title: Rourkela to Nepal
+    text: The bus leaves Rourkela in the morning. Music, games and meal breaks, then an overnight ride to Nepal.
   - place: Pokhara
-    title: The road to the lake
-    text: A scenic drive along the Trishuli river to Pokhara. Sunset by Phewa Lake.
-  - place: Sarangkot
-    title: Sunrise on the Annapurnas
-    text: An early start for the Himalayan sunrise from Sarangkot, then Davis Falls and Gupteshwor Cave.
-  - place: Phewa Lake
-    title: Out on the water
-    text: A boat ride to Tal Barahi Temple, and time for cafés on Lakeside.
+    title: Hilltop village to the lake
+    text: Bandipur hilltop village on the way to Pokhara. Evening at Phewa Lake and the Lakeside market.
+  - place: Pokhara
+    title: All of Pokhara
+    text: Sunrise from Sarangkot, the Pumdikot Shiva statue, Gupteshwor Mahadev Cave, Davis Falls, Bat Cave, the World Peace Pagoda and Bindhyabasini Temple.
+  - place: Kathmandu
+    title: Cable car to Manakamana
+    text: Manakamana Temple by cable car, then Thamel market and a night in Kathmandu.
+  - place: Nagarkot
+    title: Himalayan sunrise
+    text: Sunrise from the Nagarkot view tower, Buddha Peace Park and a nature trail. Then Budhanilkantha, Pashupatinath, Boudhanath, Swayambhunath, Kathmandu Durbar Square and the Garden of Dreams.
+  - place: Kathmandu
+    title: Kathmandu to Ranchi
+    text: Breakfast and check-out, then an overnight ride to Ranchi.
   - place: Home
     title: Back to Rourkela
-    text: Drive or fly back to the border for your journey home.
+    text: Through Ranchi in the morning, and home to Rourkela by the afternoon.
 gallery: []
 ---
 
-Nepal feels like a foreign trip without the paperwork. Indians need no visa, only a passport or voter ID, and we sort the rest so you can look at the mountains.
+Nepal feels like a foreign trip without the flight. We go by bus from Rourkela as one group, and Indians need no visa, only a passport or voter ID.
